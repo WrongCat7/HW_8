@@ -8,4 +8,5 @@
 AHW7_GameMode::AHW7_GameMode() {
 	DefaultPawnClass = AMyPawn::StaticClass();
 	PlayerControllerClass = AMyPlayerController::StaticClass();
+	GameStateClass = AMyPawn::StaticClass();
 }

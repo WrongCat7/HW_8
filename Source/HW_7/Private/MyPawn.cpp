@@ -40,6 +40,10 @@ AMyPawn::AMyPawn()
 	rootcomp->SetSimulatePhysics(false);
 	meshcomp->SetSimulatePhysics(false);
 	Tags.Add("Player");
+
+	// 초기 체력 설정
+	MaxHealth = 100.0f;
+	Health = MaxHealth;
 }
 
 // Called when the game starts or when spawned

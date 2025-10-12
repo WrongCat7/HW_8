@@ -2,6 +2,7 @@
 
 
 #include "HealingItem.h"
+#include "MyPawn.h"
 
 AHealingItem::AHealingItem() {
 	HealAmount = 20.0f;
@@ -10,11 +11,10 @@ AHealingItem::AHealingItem() {
 
 void AHealingItem::ActivateItem(AActor* Activator) {
 	if (Activator && Activator->ActorHasTag("Player")) {
-		GEngine->AddOnScreenDebugMessage(
-			-1,
-			2.0,
-			FColor::Green,
-			FString::Printf(TEXT("Player Gained %d HP!"), HealAmount));
+		if (AMyPawn* PlayerCharacter = Cast<AMyPawn>(Activator))
+		{
+			PlayerCharacter->AddHealth(HealAmount); // 캐릭터의 체력을 회복
+		}
 		Destroy();
 	}
 }

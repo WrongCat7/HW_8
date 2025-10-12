@@ -3,8 +3,10 @@
 
 #include "MineItem.h"
 #include "Components/SphereComponent.h"
+#include "Kismet/GameplayStatics.h"
 
-AMineItem::AMineItem() {
+AMineItem::AMineItem() 
+{
 	ExplosionDelay = 5.0f;
 	ExplosionRadius = 300.0f;
 	ExplosionDamage = 35.0f;
@@ -17,7 +19,8 @@ AMineItem::AMineItem() {
 }
 
 
-void AMineItem::ActivateItem(AActor* Activator) {
+void AMineItem::ActivateItem(AActor* Activator) 
+{
 	//게임 월드 -> 타이머 매니저
 	//타이머 핸들러
 
@@ -28,17 +31,22 @@ void AMineItem::ActivateItem(AActor* Activator) {
 		false);
 }
 
-void AMineItem::Explode() {
+void AMineItem::Explode() 
+{
 	TArray<AActor*> OverlappingActors;
 	ExplosionCollision->GetOverlappingActors(OverlappingActors);
 
-	for (AActor* Actor : OverlappingActors) {
-		if (Actor && Actor->ActorHasTag("Player")) {
-			GEngine->AddOnScreenDebugMessage(
-				-1,
-				2.0,
-				FColor::Red,
-				FString::Printf(TEXT("Player Damaged %d by MineItem!"), ExplosionDamage));
+	for (AActor* Actor : OverlappingActors) 
+	{
+		if (Actor && Actor->ActorHasTag("Player")) 
+		{
+			UGameplayStatics::ApplyDamage(
+				Actor,                      // 데미지를 받을 액터
+				ExplosionDamage,            // 데미지 양
+				nullptr,                    // 데미지를 유발한 주체 (지뢰를 설치한 캐릭터가 없으므로 nullptr)
+				this,                       // 데미지를 유발한 오브젝트(지뢰)
+				UDamageType::StaticClass()  // 기본 데미지 유형
+				);
 		}
 	}
 
